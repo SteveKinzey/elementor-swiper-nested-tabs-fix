@@ -17,7 +17,7 @@ The plugin works around a regression in Elementor Core 4.2.0 through 4.3.4. A ve
 
 ## Why the plugin name changed
 
-The WordPress display name changed from **Elementor Nested Tabs Swiper Drag Fix** to **Elementor Slider & Swiper Fix** in v1.1.0. The broader name reflects the addition of **Previous** and **Next** buttons for Elementor Posts widgets. The article controls use native horizontal scrolling and work on supported widgets with or without Nested Tabs.
+The WordPress display name changed from **Elementor Nested Tabs Swiper Drag Fix** to **Elementor Slider & Swiper Fix** in v1.1.0. The broader name reflects the addition of **Previous** and **Next** buttons for Elementor Posts widgets. The article controls use native horizontal scrolling and attach to the Posts widget itself. You can place the widget directly on a page, inside a container, or inside a tab panel in the Elementor structure. The controls require no specific Tabs widget or tab-switch event.
 
 The GitHub repository and installed plugin folder retain the original `elementor-swiper-nested-tabs-fix` name. Existing repository links and in-place WordPress upgrades continue to use that name. The original Swiper repair still applies to carousels inside Nested Tabs on the versions listed below.
 
