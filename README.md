@@ -9,6 +9,19 @@ Restores drag/swipe on Swiper-based carousels (Loop Carousel, Image Carousel, Ne
 
 **Status (2026-11-05):** still unfixed upstream as of Elementor Core 4.3.4 / Pro 4.3.2. Regression was introduced between Core 4.1.5 and 4.2.0. Tracked upstream at [elementor/elementor#38057](https://github.com/elementor/elementor/issues/38057).
 
+## What's new in v1.0.2
+
+The SK America **More To Explore** slider now places **Previous** at the left edge and **Next** at the right edge above the article cards. If you already use the same native-scroll controls, apply this layout rule to their wrapper:
+
+```css
+.sk-related-controls {
+  display: flex;
+  justify-content: space-between;
+}
+```
+
+This optional CSS requires an existing controls wrapper with Previous and Next buttons. The Nested Tabs plugin continues to repair drag and swipe on supported Swiper widgets.
+
 ## The bug
 
 Swiper binds its touch/pointer drag listeners once at init to a stored element reference. Nested Tabs' show/hide cycle leaves those bindings stale on every non-initial panel. `swiper.update()` recalculates layout but never rebinds events, so it can't repair it.

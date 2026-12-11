@@ -3,7 +3,7 @@
  * Plugin Name: Elementor Nested Tabs Swiper Drag Fix
  * Plugin URI:  https://github.com/SteveKinzey/elementor-swiper-nested-tabs-fix
  * Description: Restores drag/swipe on Swiper carousels inside Elementor Nested Tabs after a tab switch (Elementor 4.2.0 – 4.3.4 regression). Self-disables on newer versions.
- * Version:     1.0.1
+ * Version:     1.0.2
  * Author:      Steve Kinzey / SK America
  * Author URI:  https://sk-america.com
  * License:     MIT
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Plugin {
 
-	const VERSION = '1.0.1';
+	const VERSION = '1.0.2';
 
 	private static $instance = null;
 
