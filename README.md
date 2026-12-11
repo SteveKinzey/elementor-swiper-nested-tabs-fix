@@ -1,32 +1,31 @@
-# Elementor Nested Tabs Swiper Drag Fix
+# Elementor Slider & Swiper Fix
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![WordPress 5.0+](https://img.shields.io/badge/WordPress-5.0%2B-blue.svg)
 ![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)
-![Elementor 4.2.0–4.3.4](https://img.shields.io/badge/Elementor-4.2.0%E2%80%934.3.4-orange.svg)
+![Legacy Swiper repair for Elementor 4.2.0–4.3.4](https://img.shields.io/badge/Elementor-4.2.0%E2%80%934.3.4-orange.svg)
 
-Restores drag/swipe on Swiper-based carousels (Loop Carousel, Image Carousel, Nested Carousel, etc.) placed inside **Elementor Nested Tabs**. Arrows and pagination keep working after a tab switch; drag does not. This plugin fixes that.
+Adds Previous and Next buttons to Elementor Posts widgets and restores drag/swipe on Swiper-based carousels (Loop Carousel, Image Carousel, Nested Carousel, etc.) placed inside **Elementor Nested Tabs**. Arrows and pagination keep working after a tab switch; drag does not. This plugin fixes that.
 
 **Compatibility status (December 11, 2026):** WordPress.org lists [Elementor Core 4.4.3](https://wordpress.org/plugins/elementor/) as the latest stable release. The Nested Tabs regression was last confirmed on Core 4.3.4 with Pro 4.3.2. The workaround skips Core versions above 4.3.4, including 4.4.3. Regression was introduced between Core 4.1.5 and 4.2.0. Tracked upstream at [elementor/elementor#38057](https://github.com/elementor/elementor/issues/38057).
 
 ## About
 
-SK America maintains this open-source WordPress plugin for sites that use Swiper-based Elementor carousels. It restores mouse drag and touch swipe when visitors switch tabs, so they can browse the carousel in each panel.
+SK America maintains this open-source WordPress plugin. It adds navigation to Elementor article sliders and restores mouse drag and touch swipe after tab switches on supported Swiper carousels.
 
 The plugin works around a regression in Elementor Core 4.2.0 through 4.3.4. A version guard skips the repair on newer versions. Follow the [upstream issue](https://github.com/elementor/elementor/issues/38057) for Elementor’s progress.
 
-## What's new in v1.0.2
+## Article slider controls
 
-The SK America **More To Explore** slider now places **Previous** at the left edge and **Next** at the right edge above the article cards. If you already use the same native-scroll controls, apply this layout rule to their wrapper:
+Version 1.1.0 creates **‹ Previous** on the left and **Next ›** on the right for Elementor Posts widgets. Readers can also scroll the cards horizontally by touch. The controls appear when more cards are available than fit in the viewport.
 
-```css
-.sk-related-controls {
-  display: flex;
-  justify-content: space-between;
-}
-```
+1. In Elementor, add the CSS class `sk-article-slider` under **Advanced → CSS Classes** on the Posts widget.
+2. Configure the widget to return at least three posts for desktop navigation. On mobile, one card is shown at a time.
+3. Test both buttons on the published page.
 
-This optional CSS requires an existing controls wrapper with Previous and Next buttons. SK America’s article slider uses native horizontal scrolling. The button alignment change therefore provides no compatibility test for the Nested Tabs Swiper repair.
+SK America's existing **More To Explore** widget is recognized automatically. If the standalone **SK America related article slider controls** snippet is active, disable it when switching over to the packaged controls. The plugin skips the widget if those controls are already present.
+
+The article controls run independently of the legacy Swiper version guard. The existing Nested Tabs repair still uses its own guard, documented below.
 
 ## The bug
 

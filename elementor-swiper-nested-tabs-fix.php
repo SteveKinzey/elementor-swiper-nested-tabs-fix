@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Elementor Nested Tabs Swiper Drag Fix
+ * Plugin Name: Elementor Slider & Swiper Fix
  * Plugin URI:  https://github.com/SteveKinzey/elementor-swiper-nested-tabs-fix
- * Description: Restores drag/swipe on Swiper carousels inside Elementor Nested Tabs after a tab switch (Elementor 4.2.0 – 4.3.4 regression). Self-disables on newer versions.
- * Version:     1.0.2
+ * Description: Adds Previous and Next controls to Elementor article sliders and repairs drag on supported Nested Tabs carousels.
+ * Version:     1.1.0
  * Author:      Steve Kinzey / SK America
  * Author URI:  https://sk-america.com
  * License:     MIT
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Plugin {
 
-	const VERSION = '1.0.2';
+	const VERSION = '1.1.0';
 
 	private static $instance = null;
 
@@ -43,6 +43,19 @@ final class Plugin {
 		if ( ! did_action( 'elementor/loaded' ) ) {
 			return;
 		}
+		$assets = plugin_dir_url( __FILE__ ) . 'assets/';
+		wp_enqueue_style( 'sk-article-slider', $assets . 'css/article-slider.css', array(), self::VERSION );
+		wp_enqueue_script( 'sk-article-slider', $assets . 'js/article-slider.js', array(), self::VERSION, true );
+		wp_localize_script(
+			'sk-article-slider',
+			'skArticleSliderLabels',
+			array(
+				'group'    => __( 'Browse related articles', 'elementor-swiper-nested-tabs-fix' ),
+				'previous' => __( 'Previous', 'elementor-swiper-nested-tabs-fix' ),
+				'next'     => __( 'Next', 'elementor-swiper-nested-tabs-fix' ),
+			)
+		);
+
 		wp_enqueue_script(
 			'elementor-swiper-nested-tabs-fix',
 			plugin_dir_url( __FILE__ ) . 'assets/js/fix.js',
@@ -58,7 +71,7 @@ final class Plugin {
 		}
 		printf(
 			'<div class="notice notice-warning"><p><strong>%s</strong> %s</p></div>',
-			esc_html__( 'Elementor Nested Tabs Swiper Drag Fix:', 'elementor-swiper-nested-tabs-fix' ),
+			esc_html__( 'Elementor Slider & Swiper Fix:', 'elementor-swiper-nested-tabs-fix' ),
 			esc_html__( 'Elementor is not active, so this plugin is doing nothing.', 'elementor-swiper-nested-tabs-fix' )
 		);
 	}

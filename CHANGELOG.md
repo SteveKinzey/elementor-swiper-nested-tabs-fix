@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.0] – 2026-12-11
+- Add installable Previous and Next controls for Elementor Posts widgets.
+- Rename the plugin display title to Elementor Slider & Swiper Fix.
+
 ## [1.0.2] – 2026-12-11
 - Documented the optional Previous-left and Next-right layout for SK America’s native-scroll related articles controls.
 
