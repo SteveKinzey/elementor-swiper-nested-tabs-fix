@@ -15,6 +15,12 @@ SK America maintains this open-source WordPress plugin. It adds navigation to El
 
 The plugin works around a regression in Elementor Core 4.2.0 through 4.3.4. A version guard skips the repair on newer versions. Follow the [upstream issue](https://github.com/elementor/elementor/issues/38057) for Elementor’s progress.
 
+## Why the plugin name changed
+
+The WordPress display name changed from **Elementor Nested Tabs Swiper Drag Fix** to **Elementor Slider & Swiper Fix** in v1.1.0. The broader name reflects the addition of **Previous** and **Next** buttons for Elementor Posts widgets. The article controls use native horizontal scrolling and work on supported widgets with or without Nested Tabs.
+
+The GitHub repository and installed plugin folder retain the original `elementor-swiper-nested-tabs-fix` name. Existing repository links and in-place WordPress upgrades continue to use that name. The original Swiper repair still applies to carousels inside Nested Tabs on the versions listed below.
+
 ## Article slider controls
 
 Version 1.1.0 creates **‹ Previous** on the left and **Next ›** on the right for Elementor Posts widgets. Readers can also scroll the cards horizontally by touch. The controls appear when more cards are available than fit in the viewport.
