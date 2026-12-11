@@ -25,11 +25,11 @@ The GitHub repository and installed plugin folder retain the original `elementor
 
 Version 1.1.0 creates **‹ Previous** on the left and **Next ›** on the right for Elementor Posts widgets. Readers can also scroll the cards horizontally by touch. The controls appear when more cards are available than fit in the viewport.
 
-1. In Elementor, add the CSS class `sk-article-slider` under **Advanced → CSS Classes** on the Posts widget.
+1. In **Elementor → Theme Builder → Single Post**, edit the shared blog post template. Select the **Posts** widget that displays additional articles and add `sk-article-slider` under **Advanced → CSS Classes**. Each post that uses the template inherits the controls. Elementor still selects and renders the articles.
 2. Configure the widget to return at least three posts for desktop navigation. On mobile, one card is shown at a time.
 3. Test both buttons on the published page.
 
-SK America's existing **More To Explore** widget is recognized automatically. If the standalone **SK America related article slider controls** snippet is active, disable it when switching over to the packaged controls. The plugin skips the widget if those controls are already present.
+SK America's shared Single Post template already has a **More To Explore** Posts widget that the plugin recognizes automatically. Version 1.1.0 was verified on the live Claude vs. ChatGPT and Get Phame posts with Elementor Core and Pro 4.4.3. Both buttons moved the cards during keyboard testing. If the standalone **SK America related article slider controls** snippet is active, disable it when switching over to the packaged controls. The plugin skips the widget if those controls are already present.
 
 The article controls run independently of the legacy Swiper version guard. The existing Nested Tabs repair still uses its own guard, documented below.
 
@@ -44,7 +44,7 @@ On `elementor/nested-tabs/activate`, for each `.swiper` in the activated panel:
 1. `detachEvents()` → `attachEvents()` → `update()` (cheap, usually enough)
 2. Fallback: `destroy(true, false)` and re-init with `observer: true` / `observeParents: true`
 
-A version guard (`MAX_BROKEN_VERSION` in `assets/js/fix.js`) makes the plugin a no-op on Elementor versions newer than the last one confirmed broken, so it retires itself once an official fix lands.
+A version guard (`MAX_BROKEN_VERSION` in `assets/js/fix.js`) makes the legacy Swiper repair a no-op on Elementor versions newer than the last one confirmed broken, so it retires itself once an official fix lands.
 
 ## Install
 
@@ -59,17 +59,17 @@ git clone https://github.com/SteveKinzey/elementor-swiper-nested-tabs-fix.git
 ```
 Then activate in WordPress.
 
-**No plugin? Use the snippet.** Paste `assets/js/fix.js` wrapped in `<script>` tags into Elementor → Custom Code, Location `</body>` End, Display Conditions: Entire Site.
+**Legacy Swiper repair only.** Paste `assets/js/fix.js` wrapped in `<script>` tags into Elementor → Custom Code, Location `</body>` End, Display Conditions: Entire Site.
 
 **Purge page/JS cache before testing.** A stale bundle is the #1 reason this appears not to work.
 
-## Verify
+## Verify the legacy Swiper repair
 
 1. Page with Nested Tabs, a Swiper carousel in at least two panels
 2. Switch to tab 2 → drag the carousel → it moves
 3. Without the plugin, step 2 fails; arrows/dots still work
 
-## Compatibility
+## Legacy Swiper repair compatibility
 
 | | Tested |
 |---|---|
