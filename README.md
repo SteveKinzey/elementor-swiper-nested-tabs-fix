@@ -9,6 +9,12 @@ Restores drag/swipe on Swiper-based carousels (Loop Carousel, Image Carousel, Ne
 
 **Status (2026-11-05):** still unfixed upstream as of Elementor Core 4.3.4 / Pro 4.3.2. Regression was introduced between Core 4.1.5 and 4.2.0. Tracked upstream at [elementor/elementor#38057](https://github.com/elementor/elementor/issues/38057).
 
+## About
+
+SK America maintains this open-source WordPress plugin for sites that place Swiper-based Elementor carousels inside Nested Tabs. It restores mouse drag and touch swipe when visitors switch tabs, so they can browse the carousel in each panel.
+
+The plugin works around a regression in Elementor Core 4.2.0 through 4.3.4. A version guard skips the repair on newer versions. Follow the [upstream issue](https://github.com/elementor/elementor/issues/38057) for Elementor’s progress.
+
 ## What's new in v1.0.2
 
 The SK America **More To Explore** slider now places **Previous** at the left edge and **Next** at the right edge above the article cards. If you already use the same native-scroll controls, apply this layout rule to their wrapper:
