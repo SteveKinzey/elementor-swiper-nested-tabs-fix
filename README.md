@@ -83,7 +83,7 @@ Then activate in WordPress.
 
 When a new Elementor release ships, re-test. Still broken → bump `MAX_BROKEN_VERSION` and cut a release. Fixed → add a deprecation note here; the guard already disables the plugin on that version.
 
-Known caveat: Loop Carousel is a Pro widget but the guard reads the Core version. A one-release overlap is harmless (the repair is idempotent).
+Loop Carousel is an Elementor Pro widget. The legacy repair checks the Elementor Core version, so the guard can run or skip the repair at the wrong time when Core and Pro are on different release schedules. Test the exact Core and Pro versions together before expanding the supported range. The Posts widget’s Previous and Next buttons run independently of this guard.
 
 ## Contributing
 
