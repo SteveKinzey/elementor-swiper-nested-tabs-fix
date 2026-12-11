@@ -11,7 +11,7 @@ Restores drag/swipe on Swiper-based carousels (Loop Carousel, Image Carousel, Ne
 
 ## About
 
-SK America maintains this open-source WordPress plugin for sites that place Swiper-based Elementor carousels inside Nested Tabs. It restores mouse drag and touch swipe when visitors switch tabs, so they can browse the carousel in each panel.
+SK America maintains this open-source WordPress plugin for sites that use Swiper-based Elementor carousels. It restores mouse drag and touch swipe when visitors switch tabs, so they can browse the carousel in each panel.
 
 The plugin works around a regression in Elementor Core 4.2.0 through 4.3.4. A version guard skips the repair on newer versions. Follow the [upstream issue](https://github.com/elementor/elementor/issues/38057) for Elementor’s progress.
 
